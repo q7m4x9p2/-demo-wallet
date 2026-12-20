@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Wallet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f3f6fb;color:#172033;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}.brand span{color:#2563eb}
+.notice{margin-top:16px;padding:10px 13px;border-radius:10px;background:#fff7df;color:#805b00;font-size:12px;font-weight:700;text-align:center;letter-spacing:.5px}
+.login{max-width:410px;margin:11vh auto;background:white;padding:30px;border-radius:22px;box-shadow:0 12px 40px #17203312}
+h1{margin:0 0 8px;font-size:27px}.muted{color:#738096;font-size:14px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:650;margin:18px 0 7px}
+input{width:100%;padding:14px;border:1px solid #dce3ee;border-radius:10px;font-size:16px;outline:none}
+input:focus{border-color:#2563eb}.btn{width:100%;border:0;border-radius:11px;background:#2563eb;color:white;padding:14px;font-size:15px;font-weight:700;margin-top:20px;cursor:pointer}
+.error{color:#c62828;font-size:13px;margin-top:10px;min-height:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}.logout{border:1px solid #dce3ee;background:white;padding:9px 13px;border-radius:9px;font-weight:650}
+.hero{margin-top:26px;background:linear-gradient(125deg,#142d60,#2563eb);color:white;border-radius:22px;padding:28px;box-shadow:0 12px 28px #1d4ed822}
+.eyebrow{font-size:12px;opacity:.8;letter-spacing:1px;font-weight:700}.balance{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-1.5px;margin:12px 0}.sub{font-size:13px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:17px}.tile{background:white;border:1px solid #e7ecf3;border-radius:16px;padding:18px}.tile small{color:#738096}.tile strong{display:block;font-size:19px;margin-top:9px}
+.section{margin-top:25px;background:white;border:1px solid #e7ecf3;border-radius:16px;padding:20px}.section h2{font-size:17px;margin:0 0 15px}.activity{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #edf0f5;font-size:14px}.activity span:last-child{font-weight:700}
+footer{text-align:center;color:#8a95a7;font-size:12px;margin:25px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{padding:20px 14px}.hero{padding:23px}.login{margin:9vh auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">Demo<span>Wallet</span></div>
+  <div class="notice">DEMO ACCOUNT · SIMULATED BALANCE · NO REAL FUNDS</div>
+
+  <main id="login" class="login">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to view your demo wallet dashboard.</p>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" placeholder="Enter username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+      <button class="btn" type="submit">Sign in</button>
+      <div id="error" class="error" role="alert"></div>
+    </form>
+  </main>
+
+  <main id="dashboard" hidden>
+    <header><div><div class="brand">Demo<span>Wallet</span></div><div class="muted">Account overview</div></div><button class="logout" id="logout">Log out</button></header>
+    <section class="hero">
+      <div class="eyebrow">DEMO WALLET BALANCE</div>
+      <div class="balance">$14,000,000.00</div>
+      <div class="sub">Illustrative balance · Not withdrawable or transferable</div>
+    </section>
+    <section class="grid">
+      <div class="tile"><small>Available balance</small><strong>$14,000,000.00</strong></div>
+      <div class="tile"><small>Pending</small><strong>$0.00</strong></div>
+      <div class="tile"><small>Account type</small><strong>Demo</strong></div>
+    </section>
+    <section class="section">
+      <h2>Recent activity</h2>
+      <div class="activity"><span>Demo account balance</span><span>$14,000,000.00</span></div>
+      <div class="activity"><span>Pending transactions</span><span>$0.00</span></div>
+      <p class="muted" style="margin:14px 0 0">This is a visual demonstration only. It is not connected to a bank, payment network, or cryptocurrency wallet.</p>
+    </section>
+  </main>
+  <footer>DemoWallet · For demonstration purposes only</footer>
+</div>
+<script>
+const login=document.getElementById('login');
+const dashboard=document.getElementById('dashboard');
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const u=document.getElementById('username').value.trim();
+  const p=document.getElementById('password').value;
+  if(u==='EvanKate111' && p==='0418'){
+    login.hidden=true; dashboard.hidden=false;
+    document.getElementById('error').textContent='';
+  }else{
+    document.getElementById('error').textContent='Incorrect username or password.';
+  }
+});
+document.getElementById('logout').addEventListener('click',function(){
+  dashboard.hidden=true; login.hidden=false;
+  document.getElementById('password').value='';
+});
+</script>
+</body>
+</html>
