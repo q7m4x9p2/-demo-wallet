@@ -4,71 +4,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DemoWallet</title>
+<title>Demo Wallet</title>
 <style>
-body{margin:0;background:#f2f5fa;font-family:Arial,sans-serif;color:#172033}
-.container{max-width:700px;margin:35px auto;padding:20px}
-.card{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 20px #0001}
-h1{color:#2056c7}
-.balance{background:#2056c7;color:white;padding:28px;border-radius:16px;margin-top:20px}
-.amount{font-size:38px;font-weight:bold;margin:15px 0}
-input{width:95%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
-button{padding:13px 20px;background:#2056c7;color:white;border:0;border-radius:8px;font-weight:bold}
-.notice{font-size:12px;color:#a36b00;text-align:center}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#182536;font-family:Arial,sans-serif}
+header{background:#102b50;color:white;padding:20px}
+header h1{margin:0;font-size:24px}
+main{max-width:760px;margin:auto;padding:18px 14px}
+.card{background:white;border:1px solid #dce3ed;border-radius:14px;padding:18px;margin:14px 0}
+.balance{background:#163d6b;color:white}
+.amount{font-size:36px;font-weight:bold;margin:10px 0}
+.demo{background:#fff3cd;border:1px solid #e9d28b;padding:12px;border-radius:10px;font-size:13px}
+h2{font-size:19px;margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 6px}
+input,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;margin-top:15px;border:0;border-radius:8px;background:#1769c2;color:white;font-size:15px;font-weight:bold}
+#dashboard{display:none}
+.small{font-size:12px;color:#66758a}
+.entry{border-top:1px solid #dce3ed;padding:12px 0;font-size:14px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="container">
-<p><b>DemoWallet</b></p>
-<p class="notice">DEMO ACCOUNT · SIMULATED BALANCE · NO REAL FUNDS</p>
 
-<div class="card" id="login">
-<h1>Welcome back</h1>
-<p>Sign in to view your demo wallet dashboard.</p>
-<form onsubmit="return signin()">
-<label>Username</label><br>
-<input id="username" required><br>
-<label>Password</label><br>
-<input id="password" type="password" required><br><br>
-<button type="submit">Sign in</button>
-<p id="error"></p>
-</form>
+<header>
+<h1>Demo Wallet</h1>
+</header>
+
+<main>
+
+<section id="login" class="card">
+<h2>Account Login</h2>
+<label>Username</label>
+<input id="username" placeholder="Enter username">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+<p id="error" class="small"></p>
+</section>
+
+<section id="dashboard">
+
+<div class="demo">
+<strong>DEMO ACCOUNT</strong> — This wallet is a simulation. Transactions are previews only and do not transfer real money.
 </div>
 
-<div id="wallet" hidden>
-<div class="balance">
-<p>DEMO WALLET BALANCE</p>
+<div class="card balance">
+<div>Available Balance</div>
 <div class="amount">$14,000,000.00</div>
-<p>Illustrative balance · No real funds</p>
-</div>
-<div class="card">
-<h3>Account overview</h3>
-<p>Available balance: $14,000,000.00</p>
-<p>Pending: $0.00</p>
-<p>Account type: Demo</p>
-<button onclick="logout()">Log out</button>
-</div>
+<div class="small" style="color:white">Demo balance</div>
 </div>
 
-<p class="notice">DemoWallet · For demonstration purposes only</p>
+<div class="card">
+<h2>Deposit</h2>
+
+<label>Deposit Amount</label>
+<input id="depositAmount" placeholder="Enter any amount">
+
+<label>Deposit Method</label>
+<input id="depositMethod" placeholder="Enter any deposit method">
+
+<label>Deposit Details</label>
+<textarea id="depositDetails" rows="2" placeholder="Enter deposit details"></textarea>
+
+<button onclick="addTransaction('Deposit',['depositAmount','depositMethod','depositDetails'])">
+Preview Deposit
+</button>
 </div>
+
+<div class="card">
+<h2>Withdraw</h2>
+
+<label>Withdrawal Amount</label>
+<input id="withdrawAmount" placeholder="Enter any amount">
+
+<label>Withdrawal Method</label>
+<input id="withdrawMethod" placeholder="Enter any method">
+
+<label>Withdrawal Address</label>
+<input id="withdrawAddress" placeholder="Enter any address">
+
+<label>Withdrawal Details</label>
+<textarea id="withdrawDetails" rows="2" placeholder="Enter withdrawal details"></textarea>
+
+<label>Withdrawal Code</label>
+<input id="withdrawCode" placeholder="Enter any code">
+
+<button onclick="addTransaction('Withdrawal',['withdrawAmount','withdrawMethod','withdrawAddress','withdrawDetails','withdrawCode'])">
+Preview Withdrawal
+</button>
+</div>
+
+<div class="card">
+<h2>Transaction History</h2>
+<div id="history" class="small">No demo transactions yet.</div>
+</div>
+
+</section>
+</main>
 
 <script>
-function signin(){
-if(document.getElementById('username').value==='EvanKate111' &&
-document.getElementById('password').value==='0418'){
-document.getElementById('login').hidden=true;
-document.getElementById('wallet').hidden=false;
+function login(){
+const u=document.getElementById('username').value;
+const p=document.getElementById('password').value;
+
+if(u==='EvanKate111' && p==='0418'){
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
 }else{
-document.getElementById('error').innerText='Incorrect login details';
+document.getElementById('error').textContent='Incorrect username or password.';
 }
-return false;
 }
-function logout(){
-document.getElementById('wallet').hidden=true;
-document.getElementById('login').hidden=false;
-document.getElementById('password').value='';
+
+function addTransaction(type,ids){
+const values=ids.map(id=>document.getElementById(id).value.trim());
+
+if(!values[0]){
+alert('Please enter an amount.');
+return;
+}
+
+const history=document.getElementById('history');
+
+if(history.textContent==='No demo transactions yet.'){
+history.textContent='';
+}
+
+const entry=document.createElement('div');
+entry.className='entry';
+
+const heading=document.createElement('strong');
+heading.textContent=type+' — '+values[0];
+entry.appendChild(heading);
+
+const labels=type==='Deposit'
+?['Method','Details']
+:['Method','Address','Details','Code'];
+
+values.slice(1).forEach((value,index)=>{
+if(value){
+const line=document.createElement('div');
+line.textContent=labels[index]+': '+value;
+entry.appendChild(line);
+}
+});
+
+const note=document.createElement('div');
+note.className='small';
+note.textContent='DEMO PREVIEW ONLY';
+entry.appendChild(note);
+
+history.prepend(entry);
+
+ids.forEach(id=>{
+document.getElementById(id).value='';
+});
 }
 </script>
+
 </body>
 </html>
